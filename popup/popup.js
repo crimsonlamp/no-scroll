@@ -33,3 +33,24 @@ optionsButton.addEventListener('click', () => {
 });
 
 init();
+
+// ---- Current-task label ----
+const taskEnabled = document.getElementById('task-enabled');
+const taskText = document.getElementById('task-text');
+const taskSize = document.getElementById('task-size');
+const taskSizeValue = document.getElementById('task-size-value');
+
+chrome.storage.local.get({ taskEnabled: true, taskText: '', taskSize: 20 }, (s) => {
+  taskEnabled.checked = s.taskEnabled;
+  taskText.value = s.taskText;
+  taskSize.value = s.taskSize;
+  taskSizeValue.textContent = s.taskSize + 'px';
+});
+
+taskEnabled.addEventListener('change', () => chrome.storage.local.set({ taskEnabled: taskEnabled.checked }));
+taskText.addEventListener('input', () => chrome.storage.local.set({ taskText: taskText.value }));
+taskSize.addEventListener('input', () => {
+  taskSizeValue.textContent = taskSize.value + 'px';
+  chrome.storage.local.set({ taskSize: Number(taskSize.value) });
+});
+document.getElementById('task-reset').addEventListener('click', () => chrome.storage.local.set({ taskPos: null }));

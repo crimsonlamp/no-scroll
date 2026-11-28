@@ -8,7 +8,7 @@
   </head>
   <body>
     <main class="options">
-      <h1>NoScroll Settings</h1>
+      <h1>FocusBuddy Settings</h1>
       <p>Choose where posts and reels from accounts you don't follow should be blocked.</p>
       <label class="switch">
         <input id="scope-home" type="checkbox" />
@@ -22,6 +22,34 @@
         <input id="scope-explore" type="checkbox" />
         <span>Explore page</span>
       </label>
+
+      <hr />
+      <h2>Allowed sites only</h2>
+      <p>Block every website except the ones on your list. Subdomains of a listed site are allowed too.</p>
+      <label class="switch">
+        <input id="allow-enabled" type="checkbox" />
+        <span>Block all sites except allowed ones</span>
+      </label>
+      <form id="allow-form" class="add-site">
+        <input id="allow-input" type="text" placeholder="example.com" autocomplete="off" />
+        <button type="submit">Add</button>
+      </form>
+      <p id="allow-error" class="error" hidden></p>
+      <ul id="allow-list" class="site-list"></ul>
+
+      <hr />
+      <h2>Blocked sites</h2>
+      <p>Block specific websites. Works independently of the allowed-sites mode above.</p>
+      <label class="switch">
+        <input id="block-enabled" type="checkbox" />
+        <span>Block the sites on this list</span>
+      </label>
+      <form id="block-form" class="add-site">
+        <input id="block-input" type="text" placeholder="example.com" autocomplete="off" />
+        <button type="submit">Add</button>
+      </form>
+      <p id="block-error" class="error" hidden></p>
+      <ul id="block-list" class="site-list"></ul>
     </main>
 
     <script src="options.js"></script>

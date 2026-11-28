@@ -3,13 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NoScroll</title>
+    <title>FocusBuddy</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <main class="popup">
-      <h1>NoScroll</h1>
+      <h1>FocusBuddy</h1>
       <p id="status-text">Blocking posts and reels from accounts you don't follow.</p>
+      <section class="task">
+        <label class="row">
+          <input id="task-enabled" type="checkbox" />
+          <span>Show current task on pages</span>
+        </label>
+        <input id="task-text" type="text" placeholder="What are you working on?" maxlength="200" />
+        <label class="row">
+          <span>Size</span>
+          <input id="task-size" type="range" min="10" max="60" step="1" />
+          <span id="task-size-value"></span>
+        </label>
+        <button id="task-reset" class="secondary" type="button">Reset label position</button>
+      </section>
       <button id="toggle-button" type="button">Turn filter off</button>
       <button id="options-button" class="secondary" type="button">Open options</button>
     </main>

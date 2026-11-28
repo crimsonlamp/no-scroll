@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Tab</title>
+    <style>
+      :root { color-scheme: dark; background: #121212; }
+      body { margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center; font-family: Arial, sans-serif; background: #121212; }
+      form { width: min(560px, 80vw); }
+      input { width: 100%; box-sizing: border-box; padding: 14px 20px; font-size: 16px; color: #e5e7eb; background: #1f1f1f; border: 1px solid #3f3f46; border-radius: 999px; outline: none; }
+      input::placeholder { color: #9ca3af; }
+      input:focus { border-color: #60a5fa; }
+    </style>
+  </head>
+  <body>
+    <form id="search-form">
+      <input id="search" type="text" placeholder="Search Google or type a URL" autocomplete="off" autofocus />
+    </form>
+    <script src="newtab.js"></script>
+    <script src="../overlay.js"></script>
+  </body>
+</html>

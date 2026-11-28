@@ -1,21 +1,29 @@
 {
   "manifest_version": 3,
-  "name": "NoScroll",
+  "name": "FocusBuddy",
   "version": "1.0.0",
   "description": "Blocks Instagram posts and reels from accounts you don't follow.",
-  "permissions": ["storage", "activeTab", "scripting"],
+  "permissions": ["storage", "activeTab", "scripting", "declarativeNetRequest", "search"],
+  "chrome_url_overrides": { "newtab": "newtab/newtab.html" },
+  "host_permissions": ["<all_urls>"],
   "background": {
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "NoScroll",
+    "default_title": "FocusBuddy",
     "default_popup": "popup/popup.html"
   },
   "options_page": "options/options.html",
   "content_scripts": [
     {
       "matches": ["https://www.instagram.com/*"],
-      "js": ["content.js"],
+      "js": ["common.js", "home.js", "explore.js", "reels.js"],
+      "run_at": "document_idle"
+    }
+    ,
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["overlay.js"],
       "run_at": "document_idle"
     }
   ]

@@ -41,3 +41,8 @@ button.secondary {
 button:hover {
   opacity: 0.95;
 }
+
+.task { margin-bottom: 16px; }
+.task .row { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 8px; }
+.task input[type="text"] { width: 100%; box-sizing: border-box; padding: 8px; margin-bottom: 8px; font-size: 14px; }
+.task input[type="range"] { flex: 1; }

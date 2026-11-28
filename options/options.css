@@ -24,3 +24,13 @@ h1 {
   gap: 10px;
   font-size: 16px;
 }
+
+h2 { margin-bottom: 4px; }
+hr { margin: 28px 0; border: none; border-top: 1px solid #e5e7eb; }
+.add-site { display: flex; gap: 8px; margin: 16px 0 8px; }
+.add-site input { flex: 1; padding: 8px; font-size: 14px; }
+.add-site button, .site-list button { padding: 6px 12px; cursor: pointer; }
+.site-list { list-style: none; padding: 0; margin: 0; }
+.site-list li { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f1f5f9; }
+.error { color: #b91c1c; margin: 0 0 8px; }
+.site-list .actions { display: flex; gap: 6px; }
